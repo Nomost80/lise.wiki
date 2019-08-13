@@ -1,6 +1,8 @@
 _La procédure suivante couvre la préparation des hôtes Kubernetes sur CentOS 7.6 (1810) uniquement_
 
-Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étapes sont nécessaires afin d'assurer le fonctionnement idéal du cluster.
+Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étapes sont nécessaires afin d'assurer le fonctionnement idéal du cluster. 
+
+**L'ensemble de cette procédure est à effectuer sur tous les hôtes du cluster !**
 
 ## Etapes préliminaires
 
@@ -48,4 +50,35 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 
   `# systemctl enable --now docker`
 
-  
+## Configuration de Docker
+
+Kubernetes nécessite une configuration particulière de Docker au niveau de cgroups. Cette configuration n'est pas impérative mais fortement conseillée. Elle consiste à switcher le driver cgroups **cgroupfs**, par défaut utilisé par Docker, par le driver cgroups **systemd**.
+
+Explications : https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers
+
+* Créer un fichier `/etc/docker/daemon.json` et ajouter le contenu suivant : 
+
+  ```
+  {
+     "exec-opts": ["native.cgroupdriver=systemd"],
+     "log-driver": "json-file",
+     "log-opts": {
+       "max-size": "100m"
+     },
+     "storage-driver": "overlay2",
+     "storage-opts": [
+       "overlay2.override_kernel_check=true"
+     ]
+  }
+  ```
+
+* Il convient finalement de redémarrer le daemon Docker
+
+  `# systemctl restart docker`
+
+* Vérifier que le driver cgroup "systemd" est bien chargé
+
+  ```
+  # docker info | grep Cgroup`
+  Cgroup Driver: systemd
+  ```
