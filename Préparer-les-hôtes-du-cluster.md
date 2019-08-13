@@ -82,3 +82,9 @@ Explications : https://kubernetes.io/docs/setup/production-environment/container
   # docker info | grep Cgroup`
   Cgroup Driver: systemd
   ```
+
+## La suite
+
+Une fois l'ensemble de ces opérations accomplies, il est désormais possible de débuter le déploiement du cluster Kubernetes 
+
+**Etape suivante** : [[Déployer le cluster Kubernetes]]
