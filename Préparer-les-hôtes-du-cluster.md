@@ -83,6 +83,8 @@ Explications : https://kubernetes.io/docs/setup/production-environment/container
   Cgroup Driver: systemd
   ```
 
+## Configuration du pare-feu
+
 ## La suite
 
 Une fois l'ensemble de ces opérations accomplies, il est désormais possible de débuter le déploiement du cluster Kubernetes 
