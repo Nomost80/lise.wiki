@@ -4,3 +4,4 @@ Welcome to the lise-microservices wiki!
 * [[Préparer les hôtes du cluster]]  
 * [[Déployer le cluster]]
     * [[Déployer le CNI Calico]]
+    * [[Déployer la Web UI Kubernetes]]
