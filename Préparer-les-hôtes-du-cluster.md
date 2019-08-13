@@ -85,6 +85,34 @@ Explications : https://kubernetes.io/docs/setup/production-environment/container
 
 ## Configuration du pare-feu
 
+Kubernetes requiert l'ouverture d'un certain nombre de ports sur les pare-feu de vos machines.
+
+* Sur le Kubernetes Master
+
+  `# firewall-cmd --permanent --add-port={6443,2379-2380,10250,10251,10252,10255,179}/tcp`
+
+* Sur les minions (workers)
+
+  `# firewall-cmd --permanent --add-port={10250,10255,30000-32767,179}/tcp`
+
+## Configuration NetworkManager pour Calico
+
+**Cette section n'est valable que si vous utilisez NetworkManager et Calico comme CNI sur votre cluster.**
+
+NetworkManager manipule la table de routage pour les interfaces dans namespace réseau par défaut, où les veth Calico sont ancrées pour les connexions aux conteneurs. Ceci peut interférer sur la capacité de routage de l'agent Calico.
+
+* Créez le fichier de configuration suivant dans `/etc/NetworkManager/conf.d/calico.conf` pour empêcher NetworkManager d'interférer avec les interfaces :
+  
+  ```
+  [keyfile]
+  unmanaged-devices=interface-name:cali*;interface-name:tunl*
+  ```
+
+* Redémarrez NetworkManager
+
+  `# systemctl restart NetworkManager`
+
+
 ## La suite
 
 Une fois l'ensemble de ces opérations accomplies, il est désormais possible de débuter le déploiement du cluster Kubernetes 
