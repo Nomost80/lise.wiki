@@ -23,6 +23,6 @@ Liens utiles :
 ## Installation d'un cluster Kubernetes
 * [[Préparer les hôtes du cluster]]  
 * [[Déployer le cluster Kubernetes]]
-    * [[Boostrap le cluster]]
+    * [[Bootstraper le cluster]]
     * [[Déployer le CNI Calico]]
     * [[Bonus : Déployer la Web UI Kubernetes]]
