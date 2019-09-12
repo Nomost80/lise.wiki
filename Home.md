@@ -13,7 +13,6 @@ Informations sur le cluster :
 Liens utiles :
 * **containerd**
   * Site officiel : [containerd](https://containerd.io/)
-  * Installer containerd dans Kubernetes : [containerd](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd) - **Ne pas changer le cgroup driver !**
 * **Kubernetes**
   * Site officiel : [Kubernetes](https://kubernetes.io/)
   * Documentation : [Documentation Kubernetes](https://kubernetes.io/docs/home/)
