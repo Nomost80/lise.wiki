@@ -1,4 +1,4 @@
-### Labeliser les nodes
+### Labéliser les nodes
 
 Pour s'y retrouver, il peut être intéressant de labelliser les nodes, par exemple en tant que 'worker' : 
 
