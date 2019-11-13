@@ -114,8 +114,7 @@ Kubeadm est un outil Kubernetes certifié pour bootstrap un cluster Kubernetes e
   enabled=1
   gpgcheck=1
   repo_gpgcheck=1
-  gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm- 
-  package-key.gpg
+  gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
   EOF
   ```
 
