@@ -24,7 +24,7 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 * La commande modprobe permet le chargement d'un module noyau durant l'exécution, mais celà n'est pas persistant après un redémarrage des serveurs. Créer le fichier `/etc/sysctl.d/k8s.conf` et ajouter les lignes suivantes :
 
   ```
-  cat <<EOF >  /etc/sysctl.d/k8s.conf
+  # cat <<EOF >  /etc/sysctl.d/k8s.conf
   net.bridge.bridge-nf-call-ip6tables = 1
   net.bridge.bridge-nf-call-iptables = 1
   net.ipv4.ip_forward = 1
