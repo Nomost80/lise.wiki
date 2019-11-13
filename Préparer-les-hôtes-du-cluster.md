@@ -79,6 +79,10 @@ Kubernetes requiert l'ouverture d'un certain nombre de ports sur les pare-feu de
 
   `# firewall-cmd --permanent --add-port={10250,10255,30000-32767,179}/tcp`
 
+* Penser à recharger la configuration du pare-feu : 
+  
+  `# firewall-cmd --reload`
+
 ## Configuration NetworkManager pour Calico
 
 **Cette section n'est valable que si vous utilisez NetworkManager et Calico comme CNI sur votre cluster.**
