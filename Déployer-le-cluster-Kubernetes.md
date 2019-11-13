@@ -4,7 +4,7 @@ Une fois que les hôtes du cluster sont prêts, il convient ensuite de déployer
 
 #### Configurer le manifest pour Calico (optionnel)
 
-Par défaut Calico utilise le CIDR '192.168.0.0/16' (65 536 adresses), ce qui peut-être pénalisant dans certaines configurations réseaux (ex: en homelab). Nous allons la modifier.
+Par défaut Calico utilise le CIDR `192.168.0.0/16`, ce qui peut-être pénalisant dans certaines configurations réseaux (ex: en homelab). Nous allons la modifier.
 
 * Editer le YAML pour changer le CIDR 
 
