@@ -2,7 +2,7 @@
 
 *Mis à jour le 13/11/2019*
 
-La Container Runtime Interface (CRI) choisi pour ce déploiement est **containerd**.
+La Container Runtime Interface (CRI) choisie pour ce déploiement est **containerd**.
 
 Informations sur le cluster :
 * **Version containerd** : 1.2.10
