@@ -50,7 +50,7 @@ Dès lors que le master est initialisé et prêt, il convient d'ajouter des nœu
 
 Il suffit simplement d'exécuter la commande 'kubeadm join' que vous avez récupéré sur le master suite à son initialisation : 
 
-`# kubeadm join 192.168.1.210:6443 --token <token> --discovery-token-ca-cert-hash <discovery token> --node-name <le nom du node>`
+`# kubeadm join 192.168.1.210:6443 --token <token> --discovery-token-ca-cert-hash <discovery token> --node-name <le nom de votre node worker>`
 
 Enfin, il est possible de vérifier que tout fonctionne : 
 
