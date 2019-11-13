@@ -37,11 +37,9 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 
   `# setenforce Permissive`
   
-  Editer le fichier `/etc/selinux/config`
-  ```
-  SELINUX=permissive
-  SELINUXTYPE=targeted
-  ```
+  Editer le fichier `/etc/selinux/config` pour faire persister la configuration SELinux :
+  
+  `# sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config`
 
 ## Installation de containerd
 
