@@ -71,15 +71,15 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 
 Kubernetes requiert l'ouverture d'un certain nombre de ports sur les pare-feu de vos machines.
 
-* Sur le Kubernetes Master
+* Sur le master :
 
   `# firewall-cmd --permanent --add-port={6443,2379-2380,10250,10251,10252,10255,179}/tcp`
 
-* Sur les minions (workers)
+* Sur les minions (workers) : 
 
   `# firewall-cmd --permanent --add-port={10250,10255,30000-32767,179}/tcp`
 
-* Penser à recharger la configuration du pare-feu : 
+* Recharger la configuration du pare-feu : 
   
   `# firewall-cmd --reload`
 
@@ -102,7 +102,7 @@ NetworkManager manipule la table de routage pour les interfaces dans namespace r
 
 ## Installer Kubeadm et Kubelet
 
-Kubeadm est un outil Kubernetes certifié pour bootstrap un cluster Kubernetes en suivant les best-practices recommandées. Quant à la kubelet, c'est l'agent qui est sur présent sur les noeuds du cluster afin de faire communiquer les workers avec le/les master(s).
+Kubeadm est un outil Kubernetes certifié pour bootstrap un cluster Kubernetes en suivant les best-practices recommandées. Quant à la kubelet, c'est l'agent qui est sur présent sur les nœuds du cluster afin de faire communiquer les workers avec le/les master(s).
 
 * Installer le repository YUM pour pouvoir installer les composants nécessaires : 
 
