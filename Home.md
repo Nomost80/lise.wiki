@@ -5,8 +5,8 @@ Welcome to the lise-microservices wiki!
 La Container Runtime Interface (CRI) choisi pour ce déploiement est **containerd**.
 
 Informations sur le cluster :
-* **Version containerd** : 1.2.6
-* **Version Kubernetes** : v1.15.3
+* **Version containerd** : 1.2.10
+* **Version Kubernetes** : v1.16.2
 * **Nombre d'hôtes** : 3 (1 master + 2 workers)
 * **Container Networking Interface** : Calico Project
 
