@@ -1,4 +1,4 @@
-_La procédure suivante couvre la préparation des hôtes Kubernetes sur CentOS 7.6 (1810) uniquement_
+_La procédure suivante couvre la préparation des hôtes Kubernetes sur CentOS 7 uniquement_
 
 Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étapes sont nécessaires afin d'assurer le fonctionnement idéal du cluster. 
 
@@ -6,9 +6,20 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 
 ## Etapes préliminaires
 
-* Activer le module noyau "br_netfilter" sur tous les hôtes du cluster, ce qui est requis par Kubernetes
+* Activer les modules noyaux "br_netfilter" et "overlay" sur tous les hôtes du cluster, ce qui est requis par Kubernetes.
 
   `# modprobe br_netfilter`
+
+  `# modprobe overlay`
+
+* Faire persister le chargement des modules :
+
+  ```
+  # cat > /etc/modules-load.d/containerd.conf <<EOF
+  overlay
+  br_netfilter
+  EOF
+  ```
 
 * La commande modprobe permet le chargement d'un module noyau durant l'exécution, mais celà n'est pas persistant après un redémarrage des serveurs. Créer le fichier `/etc/sysctl.d/k8s.conf` et ajouter les lignes suivantes :
 
@@ -32,9 +43,9 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
   SELINUXTYPE=targeted
   ```
 
-## Installation de Docker-CE 18.09
+## Installation de containerd
 
-* Installer tout d'abord les dépendances pour Docker-CE
+* Installer tout d'abord les dépendances pour containerd
 
   `# yum install -y yum-utils device-mapper-persistent-data lvm2`
 
@@ -42,46 +53,19 @@ Avant l'installation et le déploiement d'un cluster Kubernetes, quelques étape
 
   `# yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo`
 
-* Installer Docker-CE à la version requise (18.09)
+* Installer containerd
 
-  `# yum install -y docker-ce-18.09.8-3.el7.x86_64 docker-ce-cli-18.09.8-3.el7.x86_64 containerd.io`
+  `# yum install -y containerd.io`
 
-* Démarrer le service Docker et activer le démarrage au boot
+* Générer la configuration par défaut de containerd
 
-  `# systemctl enable --now docker`
+   `# mkdir -p /etc/containerd`
 
-## Configuration de Docker
+   `# containerd config default > /etc/containerd/config.toml`
 
-Kubernetes nécessite une configuration particulière de Docker au niveau de cgroups. Cette configuration n'est pas impérative mais fortement conseillée. Elle consiste à switcher le driver cgroups **cgroupfs**, par défaut utilisé par Docker, par le driver cgroups **systemd**.
+* Démarrer le service containerd
 
-Explications : https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers
-
-* Créer un fichier `/etc/docker/daemon.json` et ajouter le contenu suivant : 
-
-  ```
-  {
-     "exec-opts": ["native.cgroupdriver=systemd"],
-     "log-driver": "json-file",
-     "log-opts": {
-       "max-size": "100m"
-     },
-     "storage-driver": "overlay2",
-     "storage-opts": [
-       "overlay2.override_kernel_check=true"
-     ]
-  }
-  ```
-
-* Il convient finalement de redémarrer le daemon Docker
-
-  `# systemctl restart docker`
-
-* Vérifier que le driver cgroup "systemd" est bien chargé
-
-  ```
-  # docker info | grep Cgroup`
-  Cgroup Driver: systemd
-  ```
+   `# systemctl enable --now containerd`
 
 ## Configuration du pare-feu
 
@@ -112,6 +96,32 @@ NetworkManager manipule la table de routage pour les interfaces dans namespace r
 
   `# systemctl restart NetworkManager`
 
+## Installer Kubeadm et Kubelet
+
+Kubeadm est un outil Kubernetes certifié pour bootstrap un cluster Kubernetes en suivant les best-practices recommandées. Quant à la kubelet, c'est l'agent qui est sur présent sur les noeuds du cluster afin de faire communiquer les workers avec le/les master(s).
+
+* Installer le repository YUM pour pouvoir installer les composants nécessaires : 
+
+  ```
+  # cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+  [kubernetes]
+  name=Kubernetes
+  baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+  enabled=1
+  gpgcheck=1
+  repo_gpgcheck=1
+  gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm- 
+  package-key.gpg
+  EOF
+  ```
+
+* Installer les composants : 
+
+  `# yum install -y kubelet kubeadm kubectl` (kubectl est uniquement nécessaire sur le master node)
+
+* Démarrer la kubelet : 
+
+  `# systemctl enable --now kubelet`
 
 ## La suite
 
