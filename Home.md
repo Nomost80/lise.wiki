@@ -22,7 +22,7 @@ Liens utiles :
 
 ## Installation d'un cluster Kubernetes
 * [[Préparer les hôtes du cluster]]  
-* [[Déployer le cluster Kubernetes]]
+* [[Déployer le cluster]]
 * [[Bonus : Déployer la Web UI Kubernetes]]
 
 ## Tips and tricks
