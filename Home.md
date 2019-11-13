@@ -1,6 +1,6 @@
-Welcome to the lise-microservices wiki!
-
 ## Informations générales
+
+*Mis à jour le 13/11/2019*
 
 La Container Runtime Interface (CRI) choisi pour ce déploiement est **containerd**.
 
