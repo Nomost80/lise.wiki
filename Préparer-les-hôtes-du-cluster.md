@@ -130,4 +130,4 @@ Kubeadm est un outil Kubernetes certifié pour bootstrap un cluster Kubernetes e
 
 Une fois l'ensemble de ces opérations accomplies, il est désormais possible de débuter le déploiement du cluster Kubernetes 
 
-**Etape suivante** : [[Déployer le cluster Kubernetes]]
+**Etape suivante** : [[Déployer le cluster]]
