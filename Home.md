@@ -4,7 +4,7 @@ La Container Runtime Interface (CRI) choisie pour ce déploiement est **containe
 
 Informations sur le cluster :
 * **Version containerd** : 1.2.10
-* **Version Kubernetes** : v1.16.2
+* **Version Kubernetes** : v1.16.3
 * **Nombre d'hôtes** : 3 (1 master + 2 workers)
 * **Container Networking Interface** : Calico Project
 
