@@ -1,28 +1,3 @@
-## Informations générales
+## Kubernetes cluster installation 
 
-La Container Runtime Interface (CRI) choisie pour ce déploiement est **containerd**.
-
-Informations sur le cluster :
-* **Version containerd** : 1.2.10
-* **Version Kubernetes** : v1.16.3
-* **Nombre d'hôtes** : 3 (1 master + 2 workers)
-* **Container Networking Interface** : Calico Project
-
-Liens utiles :
-* **containerd**
-  * Site officiel : [containerd](https://containerd.io/)
-* **Kubernetes**
-  * Site officiel : [Kubernetes](https://kubernetes.io/)
-  * Documentation : [Documentation Kubernetes](https://kubernetes.io/docs/home/)
-* **Calico**
-  * Site officiel : [Calico](https://www.projectcalico.org/)
-  * Documentation : [Documentation Calico](https://www.projectcalico.org/)
-
-## Installation d'un cluster Kubernetes
-* [[Préparer les hôtes du cluster]]  
-* [[Déployer le cluster]]
-* [[Bonus : Déployer la Web UI Kubernetes]]
-
-## Tips and tricks
-* [[containerd]]
-* [[kubectl]]  
+Up-to-date documentation : https://github.com/ruskofd/my-kubernetes-docs
